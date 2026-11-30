@@ -43,7 +43,10 @@ local instance instBorelSpaceE_SobolevEuclideanTranslationEstimate :
     BorelSpace E := ⟨rfl⟩
 end
 
-variable [MeasurableSpace E] [BorelSpace E]
+variable [context : BorelContext E]
+
+local instance : MeasurableSpace E := context.space
+local instance : BorelSpace E := context.isBorel
 local instance instOpensMeasurableSpaceE_SobolevEuclideanTranslationEstimate :
     OpensMeasurableSpace E := by
   infer_instance

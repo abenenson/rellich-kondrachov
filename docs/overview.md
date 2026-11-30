@@ -18,12 +18,10 @@ This staged organization separates reusable library pieces from the final manifo
 ## Euclidean measurable spaces
 
 The fixed-support Euclidean compactness theorem uses the caller's measurable
-space and its `BorelSpace` instance. This allows a caller to use the
-`L²(volume)` space already defined by Mathlib's native Euclidean instances.
-The checked examples cover both the native plane and a locally chosen Borel
-structure. A caller with no measurable-space assumption can select the
-canonical structure locally through the named instances, as in the second
-example. [Example source](../RellichKondrachovExamples/EuclideanBorel.lean)
+space when a `BorelSpace` instance is available. This allows callers to work in
+Mathlib's native Euclidean `L²(volume)` space. For generic callers without such
+instances, the Euclidean Sobolev API uses the canonical Borel structure.
+[Example source](../RellichKondrachovExamples/EuclideanBorel.lean)
 
 The public polygon Dirichlet development by raphael-user, with Codex
 assistance, provides a downstream instance of this interoperability need.
