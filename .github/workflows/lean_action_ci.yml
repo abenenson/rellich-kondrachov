@@ -20,6 +20,8 @@ jobs:
         with:
           build: true
           build-args: --wfail
+      - name: Check Euclidean Borel compatibility
+        run: lake env lean -DautoImplicit=false -DwarningAsError=true RellichKondrachovExamples/EuclideanBorel.lean
       - name: Build API documentation
         run: bash scripts/build-docs.sh
       - name: Upload API documentation
