@@ -21,7 +21,9 @@ The fixed-support Euclidean compactness theorem uses the caller's measurable
 space and its `BorelSpace` instance. This allows a caller to use the
 `L²(volume)` space already defined by Mathlib's native Euclidean instances.
 The checked examples cover both the native plane and a locally chosen Borel
-structure. [Example source](../RellichKondrachovExamples/EuclideanBorel.lean)
+structure. A caller with no measurable-space assumption can select the
+canonical structure locally through the named instances, as in the second
+example. [Example source](../RellichKondrachovExamples/EuclideanBorel.lean)
 
 The public polygon Dirichlet development by raphael-user, with Codex
 assistance, provides a downstream instance of this interoperability need.

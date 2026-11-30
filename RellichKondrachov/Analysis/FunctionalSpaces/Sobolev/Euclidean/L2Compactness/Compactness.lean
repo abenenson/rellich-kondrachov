@@ -44,6 +44,12 @@ section Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
+section
+-- Preserve the named instances for callers that select the canonical Borel structure.
+local instance instMeasurableSpaceE_L2CompactnessCompactness : MeasurableSpace E := borel E
+local instance instBorelSpaceE_L2CompactnessCompactness : BorelSpace E := ⟨rfl⟩
+end
+
 variable [MeasurableSpace E] [BorelSpace E]
 local instance instOpensMeasurableSpaceE_L2CompactnessCompactness : OpensMeasurableSpace E := by
   infer_instance
