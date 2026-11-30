@@ -15,6 +15,18 @@ The development is organized in focused layers:
 
 This staged organization separates reusable library pieces from the final manifold theorem.
 
+## Euclidean measurable spaces
+
+The fixed-support Euclidean compactness theorem uses the caller's measurable
+space and its `BorelSpace` instance. This allows a caller to use the
+`L²(volume)` space already defined by Mathlib's native Euclidean instances.
+The checked examples cover both the native plane and a locally chosen Borel
+structure. [Example source](../RellichKondrachovExamples/EuclideanBorel.lean)
+
+The public polygon Dirichlet development by raphael-user, with Codex
+assistance, provides a downstream instance of this interoperability need.
+[TheoremForces source release](https://theoremforces.org/ledger/TF-POLYGON-DIRICHLET-FULL-20260907?version=1)
+
 ## Verification
 
 The repository is pinned to Lean and Mathlib in `lean-toolchain` and `lake-manifest.json`.
