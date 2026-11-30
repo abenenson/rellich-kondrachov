@@ -13,6 +13,8 @@ class BorelContext (E : Type*) [TopologicalSpace E] where
   space : MeasurableSpace E
   isBorel : @BorelSpace E _ space
 
+attribute [implicit_reducible] BorelContext.space
+
 namespace BorelContext
 
 variable {E : Type*} [TopologicalSpace E]

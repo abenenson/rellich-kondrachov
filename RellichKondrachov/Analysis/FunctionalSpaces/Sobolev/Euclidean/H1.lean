@@ -56,18 +56,6 @@ section
 variable
   {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-variable [context : BorelContext E]
-
-local instance : MeasurableSpace E := context.space
-local instance : BorelSpace E := context.isBorel
-local instance : OpensMeasurableSpace E := by infer_instance
-
-variable (μ : Measure E) [IsFiniteMeasureOnCompacts μ]
-
-private abbrev L2ℝ : Type _ := ↥(E →₂[μ] ℝ)
-private abbrev L2E : Type _ := ↥(E →₂[μ] E)
-private abbrev H1Target : Type _ := L2ℝ (μ := μ) × L2E (μ := μ)
-
 /-- `C¹` real-valued functions on `E` with compact support, as a submodule of `E → ℝ`. -/
 def C1c : Submodule ℝ (E → ℝ) where
   carrier := {f | ContDiff ℝ 1 f ∧ HasCompactSupport f}
@@ -110,6 +98,17 @@ lemma tsupport_grad_subset (f : E → ℝ) : tsupport (grad (E := E) f) ⊆ tsup
         (g := (InnerProductSpace.toDual ℝ E).symm) (hg := by simp)
         (f := fderiv ℝ f))
   exact hcomp.trans (tsupport_fderiv_subset (𝕜 := ℝ) (f := f))
+
+variable [context : BorelContext E]
+
+attribute [local instance] BorelContext.space BorelContext.isBorel
+local instance : OpensMeasurableSpace E := by infer_instance
+
+variable (μ : Measure E) [IsFiniteMeasureOnCompacts μ]
+
+private abbrev L2ℝ : Type _ := ↥(E →₂[μ] ℝ)
+private abbrev L2E : Type _ := ↥(E →₂[μ] E)
+private abbrev H1Target : Type _ := L2ℝ (μ := μ) × L2E (μ := μ)
 
 omit [CompleteSpace E] in
 lemma memLp_of_mem_C1c {f : E → ℝ} (hf : f ∈ C1c (E := E)) : MemLp f 2 μ := by

@@ -50,8 +50,7 @@ end
 
 variable [context : BorelContext E]
 
-local instance : MeasurableSpace E := context.space
-local instance : BorelSpace E := context.isBorel
+attribute [local instance] BorelContext.space BorelContext.isBorel
 local instance instOpensMeasurableSpaceE_L2CompactnessArzelaAscoli : OpensMeasurableSpace E := by
   infer_instance
 local instance instMeasurableAddE_L2CompactnessArzelaAscoli : MeasurableAdd E := by
@@ -79,7 +78,7 @@ private lemma smoothFun_eq_integral_restrict (hKm : MeasurableSet K)
   -- Restrict to `K` using the indicator.
   simp [this, h_ind, MeasureTheory.integral_indicator hKm]
 
-omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
+omit context [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
 private lemma isCompact_diffSet (hK : IsCompact K) (hψcs : HasCompactSupport ψ) :
     IsCompact
       ((fun p : E × E => p.1 - p.2) '' ((Kψ (K := K) (ψ := ψ)) ×ˢ K)) := by
@@ -88,7 +87,7 @@ private lemma isCompact_diffSet (hK : IsCompact K) (hψcs : HasCompactSupport ψ
   refine hprod.image ?_
   exact (continuous_fst.sub continuous_snd)
 
-omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
+omit context [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
 private lemma exists_norm_ψ_bound_on_diffSet (hK : IsCompact K) (hψc : Continuous ψ)
     (hψcs : HasCompactSupport ψ) :
     ∃ C : ℝ, 0 ≤ C ∧

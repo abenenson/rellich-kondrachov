@@ -46,8 +46,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 variable [context : BorelContext E]
 
-local instance : MeasurableSpace E := context.space
-local instance : BorelSpace E := context.isBorel
+attribute [local instance] BorelContext.space BorelContext.isBorel
 local instance : OpensMeasurableSpace E := by
   infer_instance
 local instance : MeasurableAdd E := by

@@ -46,8 +46,7 @@ end
 
 variable [context : BorelContext E]
 
-local instance : MeasurableSpace E := context.space
-local instance : BorelSpace E := context.isBorel
+attribute [local instance] BorelContext.space BorelContext.isBorel
 local instance instOpensMeasurableSpaceE_L2CompactnessTranslationIntegral :
     OpensMeasurableSpace E := by infer_instance
 local instance instMeasurableAddE_L2CompactnessTranslationIntegral : MeasurableAdd E := by
