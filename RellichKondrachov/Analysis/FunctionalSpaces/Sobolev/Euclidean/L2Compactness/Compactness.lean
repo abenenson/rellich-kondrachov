@@ -52,8 +52,7 @@ end
 
 variable [context : BorelContext E]
 
-local instance : MeasurableSpace E := context.space
-local instance : BorelSpace E := context.isBorel
+attribute [local instance] BorelContext.space BorelContext.isBorel
 local instance instOpensMeasurableSpaceE_L2CompactnessCompactness : OpensMeasurableSpace E := by
   infer_instance
 local instance instMeasurableAddE_L2CompactnessCompactness : MeasurableAdd E := by
@@ -69,6 +68,7 @@ def Kψ : Set E :=
   K + tsupport ψ
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
+omit context in
 lemma isCompact_Kψ (hK : IsCompact K) (hψcs : HasCompactSupport ψ) :
     IsCompact (Kψ (K := K) (ψ := ψ)) :=
   IsCompact.add hK hψcs.isCompact
@@ -100,6 +100,7 @@ def smoothBCF (hK : IsCompact K) (hKm : MeasurableSet K) (hψc : Continuous ψ)
   rfl
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
+omit context in
 lemma uniformContinuous_ψ (hψc : Continuous ψ) (hψcs : HasCompactSupport ψ) :
     UniformContinuous ψ := by
   classical

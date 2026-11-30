@@ -41,15 +41,10 @@ local instance instMeasurableSpaceE_SobolevEuclideanTranslationEstimate :
     MeasurableSpace E := borel E
 local instance instBorelSpaceE_SobolevEuclideanTranslationEstimate :
     BorelSpace E := ⟨rfl⟩
-end
-
-variable [context : BorelContext E]
-
-local instance : MeasurableSpace E := context.space
-local instance : BorelSpace E := context.isBorel
 local instance instOpensMeasurableSpaceE_SobolevEuclideanTranslationEstimate :
     OpensMeasurableSpace E := by
   infer_instance
+end
 
 /-! ## Derivative along a translated line -/
 
@@ -154,11 +149,11 @@ lemma enorm_sub_le_enorm_mul_lintegral_grad (x a : E) {f : E → ℝ} (hf : Cont
     have hgradCont : Continuous (grad (E := E) f) := continuous_grad (E := E) (f := f) (by
       -- `ContDiff` gives continuity of `grad`.
       exact hf)
-    -- hence `t ↦ grad f (x + t•a)` is measurable; take `enorm`.
+    -- The extended norm of this continuous gradient along the line is measurable.
     exact (hgradCont.comp (by
       have : Continuous (fun t : ℝ => x + t • a) := by
         fun_prop
-      exact this)).measurable.enorm
+      exact this)).enorm.measurable
   -- Now finish: `∫⁻ t in Icc, ‖a‖ * g t = ‖a‖ * ∫⁻ t in Icc, g t`.
   exact le_of_eq <| by
     simpa [mul_assoc] using
