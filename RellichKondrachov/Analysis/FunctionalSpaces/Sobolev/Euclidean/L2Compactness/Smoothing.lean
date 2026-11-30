@@ -38,8 +38,7 @@ section
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-local instance : MeasurableSpace E := borel E
-local instance : BorelSpace E := ⟨rfl⟩
+variable [MeasurableSpace E] [BorelSpace E]
 local instance : OpensMeasurableSpace E := by
   infer_instance
 local instance : MeasurableAdd E := by
@@ -68,8 +67,7 @@ section Volume
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
 -- `volume` is the canonical Haar measure on finite-dimensional real vector spaces.
-local instance : MeasurableSpace E := borel E
-local instance : BorelSpace E := ⟨rfl⟩
+variable [MeasurableSpace E] [BorelSpace E]
 local instance : OpensMeasurableSpace E := by
   infer_instance
 local instance : MeasurableAdd E := by

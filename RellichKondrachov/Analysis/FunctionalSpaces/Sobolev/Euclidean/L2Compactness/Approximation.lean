@@ -44,8 +44,7 @@ section Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-local instance : MeasurableSpace E := borel E
-local instance : BorelSpace E := ⟨rfl⟩
+variable [MeasurableSpace E] [BorelSpace E]
 local instance : OpensMeasurableSpace E := by
   infer_instance
 local instance : MeasurableAdd E := by
