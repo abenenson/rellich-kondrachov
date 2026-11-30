@@ -83,6 +83,12 @@ section Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
+section
+-- Preserve the named instances for callers that select the canonical Borel structure.
+local instance instMeasurableSpaceE_SobolevEuclideanTranslation : MeasurableSpace E := borel E
+local instance instBorelSpaceE_SobolevEuclideanTranslation : BorelSpace E := ⟨rfl⟩
+end
+
 variable [MeasurableSpace E] [BorelSpace E]
 local instance instOpensMeasurableSpaceE_SobolevEuclideanTranslation : OpensMeasurableSpace E := by
   infer_instance

@@ -35,6 +35,14 @@ section
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
+section
+-- Preserve the named instances for callers that select the canonical Borel structure.
+local instance instMeasurableSpaceE_SobolevEuclideanTranslationEstimate :
+    MeasurableSpace E := borel E
+local instance instBorelSpaceE_SobolevEuclideanTranslationEstimate :
+    BorelSpace E := ⟨rfl⟩
+end
+
 variable [MeasurableSpace E] [BorelSpace E]
 local instance instOpensMeasurableSpaceE_SobolevEuclideanTranslationEstimate :
     OpensMeasurableSpace E := by
