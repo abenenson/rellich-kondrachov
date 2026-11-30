@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Topology.Algebra.Support
+import RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.BorelContext
 
 /-
 Copyright (c) 2026 Adam Benenson. All rights reserved.
@@ -47,7 +48,10 @@ local instance instMeasurableSpaceE_L2CompactnessKernels : MeasurableSpace E := 
 local instance instBorelSpaceE_L2CompactnessKernels : BorelSpace E := ⟨rfl⟩
 end
 
-variable [MeasurableSpace E] [BorelSpace E]
+variable [context : BorelContext E]
+
+local instance : MeasurableSpace E := context.space
+local instance : BorelSpace E := context.isBorel
 local instance instOpensMeasurableSpaceE_L2CompactnessKernels : OpensMeasurableSpace E := by
   infer_instance
 

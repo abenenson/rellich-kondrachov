@@ -1,6 +1,7 @@
 import RellichKondrachov.MeasureTheory.Function.LpSpace.Restrict
 import Mathlib.Analysis.Convolution
 import Mathlib.Topology.Algebra.Support
+import RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.BorelContext
 
 /-
 Copyright (c) 2026 Adam Benenson. All rights reserved.
@@ -38,7 +39,10 @@ section
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-variable [MeasurableSpace E] [BorelSpace E]
+variable [context : BorelContext E]
+
+local instance : MeasurableSpace E := context.space
+local instance : BorelSpace E := context.isBorel
 local instance : OpensMeasurableSpace E := by
   infer_instance
 local instance : MeasurableAdd E := by
@@ -67,7 +71,10 @@ section Volume
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
 -- `volume` is the canonical Haar measure on finite-dimensional real vector spaces.
-variable [MeasurableSpace E] [BorelSpace E]
+variable [context : BorelContext E]
+
+local instance : MeasurableSpace E := context.space
+local instance : BorelSpace E := context.isBorel
 local instance : OpensMeasurableSpace E := by
   infer_instance
 local instance : MeasurableAdd E := by

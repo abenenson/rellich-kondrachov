@@ -50,7 +50,10 @@ local instance instMeasurableSpaceE_L2CompactnessCompactness : MeasurableSpace E
 local instance instBorelSpaceE_L2CompactnessCompactness : BorelSpace E := ⟨rfl⟩
 end
 
-variable [MeasurableSpace E] [BorelSpace E]
+variable [context : BorelContext E]
+
+local instance : MeasurableSpace E := context.space
+local instance : BorelSpace E := context.isBorel
 local instance instOpensMeasurableSpaceE_L2CompactnessCompactness : OpensMeasurableSpace E := by
   infer_instance
 local instance instMeasurableAddE_L2CompactnessCompactness : MeasurableAdd E := by

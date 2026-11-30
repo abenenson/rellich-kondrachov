@@ -20,15 +20,15 @@ section ExplicitBorel
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
 
--- The compactness theorem can still be used in a generic context which has no
--- measurable-space assumptions, by selecting the old structure at the call site.
+-- A generic caller may omit measurable-space and Borel assumptions.
 example {K : Set E} (hK : IsCompact K) (hKm : @MeasurableSet E (borel E) K) :
-    letI : MeasurableSpace E := instMeasurableSpaceE_SobolevEuclideanRellich
-    letI : BorelSpace E := instBorelSpaceE_SobolevEuclideanRellich
-    IsCompactOperator (h1OnToL2 K hKm) := by
-  letI : MeasurableSpace E := instMeasurableSpaceE_SobolevEuclideanRellich
-  letI : BorelSpace E := instBorelSpaceE_SobolevEuclideanRellich
-  exact isCompactOperator_h1OnToL2 hK hKm
+    IsCompactOperator (h1OnToL2 K hKm) :=
+  isCompactOperator_h1OnToL2 hK hKm
+
+-- A generic caller may also supply its own Borel structure.
+example [MeasurableSpace E] [BorelSpace E] {K : Set E} (hK : IsCompact K)
+    (hKm : MeasurableSet K) : IsCompactOperator (h1OnToL2 K hKm) :=
+  isCompactOperator_h1OnToL2 hK hKm
 
 end ExplicitBorel
 
