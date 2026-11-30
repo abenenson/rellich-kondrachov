@@ -83,8 +83,7 @@ section Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-local instance instMeasurableSpaceE_SobolevEuclideanTranslation : MeasurableSpace E := borel E
-local instance instBorelSpaceE_SobolevEuclideanTranslation : BorelSpace E := ⟨rfl⟩
+variable [MeasurableSpace E] [BorelSpace E]
 local instance instOpensMeasurableSpaceE_SobolevEuclideanTranslation : OpensMeasurableSpace E := by
   infer_instance
 local instance instMeasurableAddE_SobolevEuclideanTranslation : MeasurableAdd E := by

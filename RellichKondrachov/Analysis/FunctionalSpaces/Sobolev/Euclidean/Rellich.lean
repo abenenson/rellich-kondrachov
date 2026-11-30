@@ -59,8 +59,7 @@ section Volume
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E]
 
-local instance instMeasurableSpaceE_SobolevEuclideanRellich : MeasurableSpace E := borel E
-local instance instBorelSpaceE_SobolevEuclideanRellich : BorelSpace E := ⟨rfl⟩
+variable [MeasurableSpace E] [BorelSpace E]
 local instance instOpensMeasurableSpaceE_SobolevEuclideanRellich : OpensMeasurableSpace E := by
   infer_instance
 local instance instMeasurableAddE_SobolevEuclideanRellich : MeasurableAdd E := by

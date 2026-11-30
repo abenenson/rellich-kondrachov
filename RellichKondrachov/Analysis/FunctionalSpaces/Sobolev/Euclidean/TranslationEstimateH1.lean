@@ -33,10 +33,7 @@ section
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-local instance instMeasurableSpaceE_SobolevEuclideanTranslationEstimateH1 :
-    MeasurableSpace E := borel E
-local instance instBorelSpaceE_SobolevEuclideanTranslationEstimateH1 :
-    BorelSpace E := ⟨rfl⟩
+variable [MeasurableSpace E] [BorelSpace E]
 local instance instOpensMeasurableSpaceE_SobolevEuclideanTranslationEstimateH1 :
     OpensMeasurableSpace E := by
   infer_instance

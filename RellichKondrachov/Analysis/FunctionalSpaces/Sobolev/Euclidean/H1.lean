@@ -55,8 +55,7 @@ section
 variable
   {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-local instance : MeasurableSpace E := borel E
-local instance : BorelSpace E := ⟨rfl⟩
+variable [MeasurableSpace E] [BorelSpace E]
 local instance : OpensMeasurableSpace E := by infer_instance
 
 variable (μ : Measure E) [IsFiniteMeasureOnCompacts μ]
